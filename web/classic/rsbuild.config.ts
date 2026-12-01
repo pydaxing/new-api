@@ -42,6 +42,9 @@ export default defineConfig(({ envMode }) => {
     },
     resolve: {
       alias: {
+        'date-fns': path.dirname(
+          require.resolve('date-fns/package.json', { paths: [semiUiDir] }),
+        ),
         '@': path.resolve(__dirname, './src'),
         '@douyinfe/semi-ui/dist/css/semi.css': path.resolve(
           semiUiDir,
