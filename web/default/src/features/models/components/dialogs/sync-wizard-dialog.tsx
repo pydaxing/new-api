@@ -54,7 +54,6 @@ export function SyncWizardDialog({
     setOpen,
     setUpstreamConflicts,
     setSyncWizardOptions,
-    syncWizardOptions,
   } = useModels()
   const isMobile = useIsMobile()
   const [source, setSource] = useState<SyncSource>('official')

@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import i18next from 'i18next'
+
 import { DEFAULT_DISCOUNT_RATE } from '../constants'
 
 // ============================================================================
@@ -69,7 +71,12 @@ export function getDiscountLabel(discount: number): string {
     return ''
   }
   const zhe = Math.round(discount * 100) / 10
-  return `${zhe}折`
+  if (i18next.resolvedLanguage?.startsWith('zh')) {
+    return i18next.t('{{discount}}折', { discount: zhe })
+  }
+  return i18next.t('{{percent}}% off', {
+    percent: Math.round((1 - discount) * 100),
+  })
 }
 
 /**

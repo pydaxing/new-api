@@ -520,7 +520,6 @@ export function SubscriptionPlansCard({
               if (!plan) return null
               const totalAmount = Number(plan.total_amount || 0)
               const priceNum = Number(plan.price_amount || 0)
-              const price = priceNum.toFixed(2)
               const actualPriceCny = priceNum * priceRatio
               const equivalentTopupCny = (totalAmount / 500000) * priceRatio
               const savedAmount = totalAmount > 0 ? equivalentTopupCny - actualPriceCny : 0
